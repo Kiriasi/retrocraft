@@ -1,0 +1,29 @@
+name: Compilar Retrocraft Fabric 26.3
+ 
+on:
+  workflow_dispatch:
+ 
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+ 
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: |
+            21
+            25
+ 
+      - name: Compilar
+        run: |
+          export JAVA21_HOME="$JAVA_HOME_21_X64"
+          export JAVA25_HOME="$JAVA_HOME_25_X64"
+          python3 tools/gradle-modern -Pmc=26.3 -Ploader=fabric --no-daemon assemble
+ 
+      - uses: actions/upload-artifact@v4
+        with:
+          name: retrocraft-fabric-26.3
+          path: build/targets/26.3/fabric/libs/*.jar
+ 
