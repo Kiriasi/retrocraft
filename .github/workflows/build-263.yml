@@ -16,6 +16,11 @@ jobs:
             21
             25
  
+      - name: Corregir reemplazo de imports
+        run: |
+          sed -i "s/profile.literals.each { before, after -> line = line.replace(before, after) }/if (!line.startsWith('import ')) &/" gradle/source-aliases.gradle
+          grep -q "startsWith('import ')" gradle/source-aliases.gradle
+ 
       - name: Compilar
         run: |
           export JAVA21_HOME="$JAVA_HOME_21_X64"
